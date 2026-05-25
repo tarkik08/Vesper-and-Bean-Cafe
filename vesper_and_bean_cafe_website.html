@@ -1,0 +1,1066 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0b0704;--sf:#150b04;--s2:#1c1007;--s3:#231308;
+  --bd:#38200d;--bd2:#4a2c14;
+  --cm:#c07828;--ab:#df9230;--gd:#d2a64e;
+  --cr:#efe4d0;--ln:#f7f0e5;
+  --mu:#796050;--dm:#4a3424;--dp:#281606;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cr);font-family:'Outfit',sans-serif;line-height:1.5;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--cm);}
+button{cursor:pointer;font-family:'Outfit',sans-serif;}
+input,select,textarea{font-family:'Outfit',sans-serif;}
+
+/* NAVBAR */
+.nb{position:fixed;inset:0 0 auto 0;z-index:500;height:70px;padding:0 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(11,7,4,.92);backdrop-filter:blur(22px);
+  border-bottom:1px solid rgba(56,32,13,.8);}
+.nb-logo{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--gd);cursor:pointer;letter-spacing:.3px;}
+.nb-logo i{color:var(--mu);font-weight:300;font-size:19px;}
+.nb-links{display:flex;gap:30px;}
+.nb-l{background:none;border:none;border-bottom:1px solid transparent;padding:3px 0;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);transition:color .18s,border-color .18s;}
+.nb-l:hover,.nb-l.on{color:var(--cr);}
+.nb-l.on{border-bottom-color:var(--cm);}
+.nb-r{display:flex;gap:9px;align-items:center;}
+.nb-res{background:none;border:1px solid var(--bd2);color:var(--mu);padding:7px 17px;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;transition:all .18s;}
+.nb-res:hover{border-color:var(--cm);color:var(--cm);}
+.nb-cart{background:var(--cm);color:var(--bg);border:none;padding:7px 17px;
+  font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  transition:background .18s;display:flex;align-items:center;gap:7px;}
+.nb-cart:hover{background:var(--ab);}
+.nb-cn{background:var(--bg);color:var(--gd);width:16px;height:16px;border-radius:50%;
+  font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* BUTTONS */
+.btn-p{background:var(--cm);color:var(--bg);border:none;padding:13px 36px;
+  font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:background .18s;}
+.btn-p:hover{background:var(--ab);}
+.btn-o{background:transparent;color:var(--cr);border:1px solid rgba(239,228,208,.2);
+  padding:13px 36px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;transition:all .18s;}
+.btn-o:hover{border-color:var(--cm);color:var(--cm);}
+.btn-o:disabled,.btn-p:disabled{opacity:.6;cursor:not-allowed;}
+
+/* SECTION LABELS */
+.sl{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--cm);margin-bottom:12px;}
+.sh{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,54px);font-weight:300;color:var(--cr);line-height:1.05;}
+.sh em{font-style:italic;color:var(--gd);}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 22% 58%,#2e1505 0%,var(--bg) 62%);}
+.hero-gl{position:absolute;width:680px;height:680px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,120,40,.07) 0%,transparent 65%);
+  right:6%;top:50%;transform:translateY(-50%);pointer-events:none;}
+.hero-ln{position:absolute;left:54px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent 5%,var(--cm) 35%,var(--cm) 65%,transparent 95%);opacity:.18;}
+.hero-c{padding:0 110px;position:relative;z-index:2;max-width:760px;}
+.hero-pre{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--cm);margin-bottom:24px;}
+.hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,8.5vw,110px);line-height:.9;
+  font-weight:300;color:var(--cr);margin-bottom:32px;}
+.hero-h em{font-style:italic;color:var(--gd);display:block;}
+.hero-p{font-size:15px;color:var(--mu);line-height:1.8;max-width:380px;margin-bottom:44px;font-weight:300;}
+.hero-btns{display:flex;gap:12px;}
+.hero-sc{position:absolute;bottom:42px;left:110px;display:flex;align-items:center;
+  gap:12px;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dm);}
+.hero-sc-bar{width:42px;height:1px;background:linear-gradient(to right,var(--dm),var(--cm));
+  animation:scbar 2.4s ease-in-out infinite;}
+@keyframes scbar{0%,100%{transform:scaleX(1);opacity:.5}50%{transform:scaleX(1.5);opacity:1}}
+.hero-sts{position:absolute;right:72px;top:50%;transform:translateY(-50%);z-index:2;
+  display:flex;flex-direction:column;gap:42px;}
+.h-sn{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--gd);line-height:1;text-align:right;}
+.h-sl{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--mu);margin-top:5px;text-align:right;}
+
+/* FEATURED */
+.feat{padding:0 76px 96px;}
+.feat-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);}
+.fc{background:var(--sf);padding:34px 26px;position:relative;overflow:hidden;transition:background .25s;}
+.fc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--cm);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.fc:hover{background:var(--s2);}
+.fc:hover::after{transform:scaleX(1);}
+.fc-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cm);
+  border:1px solid rgba(192,120,40,.3);display:inline-block;padding:2px 9px;margin-bottom:16px;}
+.fc-ic{font-size:20px;color:rgba(210,166,78,.3);margin-bottom:16px;}
+.fc-nm{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;color:var(--cr);margin-bottom:8px;line-height:1.2;}
+.fc-ds{font-size:12.5px;color:var(--mu);line-height:1.6;margin-bottom:16px;}
+.fc-pr{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gd);}
+.fc-pr span{font-size:14px;}
+.fc-add{width:100%;background:transparent;border:1px solid var(--bd);color:var(--dm);
+  padding:8px;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  font-family:'Outfit',sans-serif;transition:all .18s;margin-top:11px;}
+.fc-add:hover,.fc-add.added{background:var(--cm);color:var(--bg);border-color:var(--cm);}
+
+/* STORY */
+.story{display:grid;grid-template-columns:1fr 1fr;background:var(--sf);}
+.story-v{min-height:500px;background:linear-gradient(140deg,#2a1505 0%,#150b04 55%,#0b0704 100%);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.story-v-bg{position:absolute;font-family:'Cormorant Garamond',serif;font-size:190px;font-weight:700;
+  color:rgba(192,120,40,.05);user-select:none;}
+.story-v-ring{width:210px;height:210px;border-radius:50%;border:1px solid rgba(192,120,40,.2);
+  display:flex;align-items:center;justify-content:center;z-index:1;position:relative;}
+.story-v-ring::before{content:'';position:absolute;width:162px;height:162px;border-radius:50%;
+  border:1px solid rgba(192,120,40,.1);background:radial-gradient(circle,rgba(192,120,40,.08),transparent);}
+.story-v-ring span{font-family:'Cormorant Garamond',serif;font-size:15.5px;font-style:italic;color:var(--cm);
+  text-align:center;line-height:1.6;padding:26px;z-index:1;}
+.story-t{padding:76px;display:flex;flex-direction:column;justify-content:center;}
+.story-body{font-size:14.5px;line-height:1.9;color:var(--mu);margin:20px 0;font-weight:300;}
+.story-sig{font-family:'Cormorant Garamond',serif;font-size:25px;font-style:italic;color:var(--cm);margin-top:6px;}
+.story-sig-s{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dm);margin-top:4px;}
+
+/* TESTIMONIALS */
+.testi{padding:96px 76px;background:var(--sf);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-top:48px;}
+.tc{background:var(--sf);padding:34px;}
+.tc-stars{color:var(--gd);font-size:12px;letter-spacing:3px;margin-bottom:16px;}
+.tc-q{font-family:'Cormorant Garamond',serif;font-size:18.5px;font-weight:300;font-style:italic;
+  color:var(--cr);line-height:1.65;margin-bottom:20px;}
+.tc-nm{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);}
+.tc-lc{font-size:11px;color:var(--dm);margin-top:2px;}
+
+/* CTA STRIP */
+.cta{background:var(--cm);padding:60px 76px;display:flex;align-items:center;justify-content:space-between;}
+.cta-h{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,42px);font-weight:300;color:var(--bg);}
+.cta-h em{font-style:italic;}
+.cta-btn{background:var(--bg);color:var(--gd);border:none;padding:15px 42px;
+  font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:all .18s;flex-shrink:0;}
+.cta-btn:hover{background:var(--dp);}
+
+/* PAGE HERO */
+.ph{padding:140px 76px 68px;background:radial-gradient(ellipse at 50% -10%,#2a1505 0%,var(--bg) 65%);position:relative;}
+.ph::after{content:'';position:absolute;bottom:0;left:76px;right:76px;height:1px;background:var(--bd);}
+.ph-pre{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--cm);margin-bottom:13px;}
+.ph-h{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,6.5vw,82px);font-weight:300;color:var(--cr);line-height:.93;}
+.ph-h em{font-style:italic;color:var(--gd);}
+.ph-sub{font-size:14.5px;color:var(--mu);margin-top:18px;max-width:460px;line-height:1.72;font-weight:300;}
+
+/* MENU */
+.cat-bar{background:var(--sf);border-bottom:1px solid var(--bd);position:sticky;top:70px;z-index:100;
+  padding:0 76px;display:flex;overflow-x:auto;}
+.cat-bar::-webkit-scrollbar{height:0;}
+.ct{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;
+  padding:17px 24px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--mu);transition:all .18s;white-space:nowrap;}
+.ct:hover{color:var(--cr);}
+.ct.on{color:var(--cm);border-bottom-color:var(--cm);}
+.mcat{padding:52px 76px;}
+.mcat+.mcat{padding-top:0;}
+.mcat-h{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--cr);
+  display:flex;align-items:center;gap:18px;margin-bottom:26px;}
+.mcat-h::after{content:'';flex:1;height:1px;background:var(--bd);}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);}
+.mi{background:var(--sf);padding:24px 26px;transition:background .2s;}
+.mi:hover{background:var(--s2);}
+.mi-tg{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cm);margin-bottom:6px;display:block;}
+.mi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px;}
+.mi-nm{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--cr);line-height:1.2;flex:1;margin-right:12px;}
+.mi-pr{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--gd);white-space:nowrap;}
+.mi-ds{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:14px;}
+.mi-add{width:100%;background:transparent;border:1px solid var(--bd);color:var(--dm);
+  padding:7px;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  font-family:'Outfit',sans-serif;transition:all .18s;}
+.mi-add:hover,.mi-add.added{background:var(--cm);color:var(--bg);border-color:var(--cm);}
+
+/* CART SIDEBAR */
+.c-ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:600;backdrop-filter:blur(5px);}
+.c-sb{position:fixed;top:0;right:0;bottom:0;width:410px;background:var(--sf);z-index:700;
+  display:flex;flex-direction:column;border-left:1px solid var(--bd);
+  animation:csbIn .3s cubic-bezier(.4,0,.2,1);}
+@keyframes csbIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.c-hd{padding:20px 26px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;}
+.c-ttl{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:400;color:var(--cr);}
+.c-cls{width:32px;height:32px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);
+  color:var(--mu);display:flex;align-items:center;justify-content:center;font-size:17px;transition:all .15s;}
+.c-cls:hover{background:var(--bd);color:var(--cr);}
+.c-bdy{flex:1;overflow-y:auto;padding:16px 26px;}
+.c-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;color:var(--mu);font-size:13.5px;text-align:center;}
+.c-ei{font-size:40px;opacity:.22;margin-bottom:4px;}
+.c-item{padding:14px 0;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;gap:12px;}
+.c-il{flex:1;}
+.ci-nm{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--cr);}
+.ci-pr{font-size:12px;color:var(--mu);margin-top:3px;}
+.ci-sub{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gd);margin-top:6px;}
+.c-ir{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.qr{display:flex;align-items:center;gap:9px;}
+.qb{width:25px;height:25px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);
+  color:var(--cr);display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .14s;}
+.qb:hover{background:var(--cm);color:var(--bg);border-color:var(--cm);}
+.qn{font-size:12.5px;color:var(--cr);min-width:16px;text-align:center;}
+.ci-del{font-size:9.5px;color:var(--dm);letter-spacing:1px;text-transform:uppercase;
+  background:none;border:none;transition:color .14s;}
+.ci-del:hover{color:#d04030;}
+.c-ft{padding:18px 26px;border-top:1px solid var(--bd);background:var(--s2);}
+.c-tots{margin-bottom:16px;}
+.crow{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:6px;}
+.crow.gd{font-size:15px;color:var(--cr);font-weight:500;padding-top:11px;border-top:1px solid var(--bd);margin-top:4px;}
+
+/* EVENTS */
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--bd);margin-top:48px;}
+.ev-c{background:var(--sf);padding:40px 38px;transition:background .22s;}
+.ev-c:hover{background:var(--s2);}
+.ev-tg{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cm);margin-bottom:11px;}
+.ev-nm{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--cr);margin-bottom:8px;line-height:1.15;}
+.ev-dt{font-size:12px;color:var(--mu);margin-bottom:13px;}
+.ev-ds{font-size:13px;color:var(--mu);line-height:1.72;margin-bottom:20px;}
+.ev-btn{background:none;border:1px solid var(--bd);color:var(--mu);padding:9px 20px;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;transition:all .18s;}
+.ev-btn:hover{border-color:var(--cm);color:var(--cm);}
+
+/* GALLERY */
+.gal-g{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;gap:3px;padding:52px 76px;}
+.gal-w{grid-column:span 2;}
+.gal-t{grid-row:span 2;}
+.gal-i{overflow:hidden;cursor:pointer;position:relative;}
+.gal-i:hover .gal-v{transform:scale(1.06);}
+.gal-v{width:100%;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1);display:flex;align-items:flex-end;padding:18px;}
+.gal-lb{font-family:'Cormorant Garamond',serif;font-size:14.5px;font-style:italic;color:rgba(239,228,208,.45);transition:color .3s;}
+.gal-i:hover .gal-lb{color:var(--cr);}
+
+/* ABOUT */
+.about-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);margin-top:48px;}
+.av{background:var(--sf);padding:34px;}
+.av-ic{font-size:22px;color:var(--cm);margin-bottom:12px;}
+.av-nm{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;color:var(--cr);margin-bottom:8px;}
+.av-ds{font-size:12px;color:var(--mu);line-height:1.7;}
+.team-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);margin-top:1px;}
+.tm{background:var(--sf);padding:30px 26px;}
+.tm-av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--cm),var(--dp));
+  display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--cr);margin-bottom:12px;}
+.tm-nm{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--cr);margin-bottom:2px;}
+.tm-rl{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cm);margin-bottom:8px;}
+.tm-bio{font-size:11.5px;color:var(--mu);line-height:1.65;}
+
+/* CONTACT */
+.cntct{display:grid;grid-template-columns:1fr 1fr;}
+.cntct-l{padding:76px;background:var(--sf);}
+.cntct-r{padding:76px;}
+.ci-blk{margin-bottom:36px;}
+.ci-lb{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--cm);margin-bottom:6px;}
+.ci-vl{font-size:14px;color:var(--cr);line-height:1.65;}
+.map-b{margin-top:32px;height:150px;background:var(--s2);border:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;
+  font-size:14px;font-style:italic;color:var(--mu);}
+
+/* FORMS */
+.fg{margin-bottom:14px;}
+.fl{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:7px;}
+.fi{width:100%;background:var(--s2);border:1px solid var(--bd);color:var(--cr);
+  padding:11px 14px;font-size:13px;outline:none;transition:border-color .18s;}
+.fi:focus{border-color:var(--cm);}
+.fi::placeholder{color:var(--dm);}
+.fi-sel{width:100%;background:var(--s2);border:1px solid var(--bd);color:var(--cr);
+  padding:11px 14px;font-size:13px;outline:none;appearance:none;cursor:pointer;}
+textarea.fi{resize:vertical;min-height:100px;}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+
+/* CHECKOUT */
+.co{display:grid;grid-template-columns:1fr 370px;min-height:calc(100vh - 70px);padding-top:70px;}
+.co-f{padding:52px 56px;}
+.co-s{padding:52px 34px;background:var(--sf);border-left:1px solid var(--bd);}
+.co-sh{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--cr);
+  padding-bottom:11px;border-bottom:1px solid var(--bd);margin-bottom:18px;}
+.co-blk{margin-bottom:36px;}
+.rrow{display:flex;gap:10px;}
+.rc{flex:1;padding:14px;border:1px solid var(--bd);cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:border-color .18s;}
+.rc.on{border-color:var(--cm);background:rgba(192,120,40,.04);}
+.rd{width:14px;height:14px;border-radius:50%;border:2px solid var(--bd);margin-top:2px;flex-shrink:0;transition:all .14s;}
+.rc.on .rd{border-color:var(--cm);background:var(--cm);}
+.rl{font-size:12.5px;color:var(--cr);}
+.rs{font-size:11px;color:var(--mu);margin-top:1px;}
+.promo-r{display:flex;gap:7px;}
+.promo-b{background:var(--s2);border:1px solid var(--bd);color:var(--mu);padding:0 16px;
+  font-size:10px;letter-spacing:1px;text-transform:uppercase;transition:all .18s;}
+.promo-b:hover{border-color:var(--cm);color:var(--cm);}
+.s-item{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--bd);}
+.si-nm{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--cr);}
+.si-qt{font-size:10px;color:var(--mu);margin-top:1px;}
+.si-pr{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gd);}
+.s-totals{margin-top:16px;}
+.s-row{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:7px;}
+.s-row.gd{font-size:16px;color:var(--cr);padding-top:11px;border-top:1px solid var(--bd);margin-top:3px;font-family:'Cormorant Garamond',serif;}
+
+/* PAYMENT */
+.pay{padding-top:70px;max-width:540px;margin:0 auto;padding-bottom:76px;padding-left:20px;padding-right:20px;}
+.pay-card{background:linear-gradient(140deg,#3c1e07 0%,#281205 55%,#180a04 100%);
+  border:1px solid rgba(192,120,40,.2);padding:28px 30px;margin-bottom:32px;position:relative;overflow:hidden;}
+.pay-card::before{content:'';position:absolute;top:-35%;right:-12%;width:240px;height:240px;
+  border-radius:50%;background:rgba(192,120,40,.06);}
+.pay-brand{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--gd);margin-bottom:34px;}
+.pay-num{font-size:19px;letter-spacing:5px;color:var(--cr);margin-bottom:22px;font-family:'Courier New',monospace;}
+.pay-bot{display:flex;justify-content:space-between;}
+.pay-fl{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--mu);margin-bottom:4px;}
+.pay-fv{font-size:12.5px;color:var(--cr);letter-spacing:.5px;}
+.pay-tabs{display:flex;gap:1px;background:var(--bd);margin-bottom:26px;border:1px solid var(--bd);}
+.pay-t{flex:1;padding:12px;text-align:center;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--mu);background:var(--s2);border:none;transition:all .18s;}
+.pay-t.on{background:var(--cm);color:var(--bg);font-weight:600;}
+.upi-b{padding:26px;background:var(--s2);border:1px solid var(--bd);text-align:center;margin-bottom:20px;}
+.upi-pl{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--mu);font-style:italic;margin-bottom:8px;}
+.upi-id{font-size:14px;color:var(--cm);font-family:monospace;letter-spacing:1px;}
+.upi-qr{width:100px;height:100px;background:var(--s3);margin:12px auto;display:flex;align-items:center;
+  justify-content:center;border:1px solid var(--bd2);font-size:9px;color:var(--dm);text-align:center;line-height:1.5;}
+
+/* CONFIRMATION */
+.conf{padding:100px 20px;display:flex;align-items:center;justify-content:center;min-height:100vh;}
+.conf-c{max-width:500px;width:100%;text-align:center;padding:68px 48px;background:var(--sf);border:1px solid var(--bd);}
+.conf-ic{width:72px;height:72px;border-radius:50%;background:rgba(192,120,40,.1);border:2px solid var(--cm);
+  display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 26px;
+  animation:cpulse 2.5s ease-in-out infinite;}
+@keyframes cpulse{0%,100%{box-shadow:0 0 0 0 rgba(192,120,40,0)}50%{box-shadow:0 0 0 16px rgba(192,120,40,.06)}}
+.conf-h{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--cr);margin-bottom:13px;}
+.conf-p{font-size:13.5px;color:var(--mu);line-height:1.75;margin-bottom:32px;font-weight:300;}
+.conf-ref{background:var(--s2);border:1px solid var(--bd);padding:17px 26px;margin-bottom:28px;}
+.conf-rl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--mu);margin-bottom:4px;}
+.conf-rn{font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--gd);letter-spacing:3px;}
+.conf-dets{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);margin-bottom:32px;}
+.conf-d{background:var(--s2);padding:13px 17px;text-align:left;}
+.conf-dl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-bottom:3px;}
+.conf-dv{font-size:12.5px;color:var(--cr);}
+
+/* FOOTER */
+.footer{background:var(--sf);border-top:1px solid var(--bd);padding:68px 76px;}
+.footer-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;}
+.f-lg{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:500;color:var(--gd);margin-bottom:11px;}
+.f-tg{font-size:12px;color:var(--mu);line-height:1.7;max-width:240px;margin-bottom:20px;}
+.f-soc{display:flex;gap:6px;}
+.f-sb{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);color:var(--mu);
+  display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .17s;}
+.f-sb:hover{border-color:var(--cm);color:var(--cm);}
+.f-ch{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--mu);margin-bottom:16px;font-weight:600;}
+.f-lk{display:block;font-size:12px;color:var(--dm);margin-bottom:8px;cursor:pointer;
+  background:none;border:none;text-align:left;transition:color .17s;}
+.f-lk:hover{color:var(--cr);}
+.footer-bt{margin-top:52px;padding-top:20px;border-top:1px solid var(--bd);
+  display:flex;justify-content:space-between;font-size:10px;color:var(--dm);}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  background:var(--cm);color:var(--bg);padding:11px 26px;font-size:11.5px;font-weight:600;
+  letter-spacing:.5px;z-index:900;animation:tIn .25s ease;white-space:nowrap;}
+@keyframes tIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* SECURE BADGE */
+.sec-badge{background:rgba(192,120,40,.07);border:1px solid rgba(192,120,40,.18);
+  padding:11px 15px;margin-bottom:22px;font-size:11.5px;color:var(--mu);}
+
+/* ABOUT STATS */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);}
+.stat-b{background:var(--s2);padding:26px 22px;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--gd);line-height:1;}
+.stat-l{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-top:5px;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>
+const{useState,useEffect}=React;
+
+// ── DATA ──────────────────────────────────────────────────────────────
+const MENU_DATA={
+  "Hot Beverages":[
+    {id:1,name:"Espresso Noir",desc:"Double shot, pure and uncompromising",price:120,tag:"Bestseller"},
+    {id:2,name:"Velvet Cappuccino",desc:"Silky microfoam over rich espresso",price:180},
+    {id:3,name:"Burnt Caramel Latte",desc:"Caramel-infused espresso with steamed oat milk",price:220,tag:"Chef's Pick"},
+    {id:4,name:"Flat White",desc:"Concentrated espresso, velvety texture",price:190},
+    {id:5,name:"Americano Lungo",desc:"Extended pull, balanced and deep",price:160},
+    {id:6,name:"Cortado",desc:"Equal parts espresso and warm milk",price:170},
+  ],
+  "Cold Beverages":[
+    {id:7,name:"Midnight Cold Brew",desc:"18-hour steeped in triple-filtered water",price:240,tag:"Bestseller"},
+    {id:8,name:"Nitro Cascade",desc:"Nitrogen-infused cold brew on tap",price:280},
+    {id:9,name:"Iced Amber Latte",desc:"Cold brew with vanilla and light cream",price:210},
+    {id:10,name:"Matcha Cloud",desc:"Ceremonial matcha with oat foam",price:250,tag:"New"},
+    {id:11,name:"Cold Brew Float",desc:"Cold brew with salted caramel ice cream",price:290,tag:"New"},
+    {id:12,name:"Hibiscus Tonic",desc:"House hibiscus, tonic water, fresh lime",price:220},
+  ],
+  "Food":[
+    {id:13,name:"Smashed Avocado Toast",desc:"Sourdough, whipped ricotta, chilli oil",price:320},
+    {id:14,name:"Eggs Benedict",desc:"Hollandaise, brioche, prosciutto",price:380,tag:"Bestseller"},
+    {id:15,name:"Truffle Croissant",desc:"Butter croissant with truffle béchamel",price:200,tag:"Chef's Pick"},
+    {id:16,name:"French Toast Stack",desc:"Brioche, maple, seasonal berry compote",price:290},
+    {id:17,name:"Club Sandwich",desc:"Triple decker, house aioli, pickled slaw",price:350},
+    {id:18,name:"Mushroom Bruschetta",desc:"Wild mushrooms, ricotta, thyme oil",price:280},
+  ],
+  "Desserts":[
+    {id:19,name:"Espresso Tiramisu",desc:"Classic, with Vesper's double shot",price:280,tag:"Bestseller"},
+    {id:20,name:"Burnt Basque Cheesecake",desc:"Caramelised top, silky centre",price:260},
+    {id:21,name:"Dark Chocolate Fondant",desc:"70% Valrhona, vanilla ice cream",price:320,tag:"Chef's Pick"},
+    {id:22,name:"Crème Brûlée",desc:"Tahitian vanilla, torched sugar crust",price:290},
+  ]
+};
+
+const FEATURED=[
+  {id:7,name:"Midnight Cold Brew",desc:"18-hour steep. Clean, smooth, memorable.",price:240,tag:"Bestseller"},
+  {id:3,name:"Burnt Caramel Latte",desc:"Dark caramel meets steamed oat milk.",price:220,tag:"Chef's Pick"},
+  {id:14,name:"Eggs Benedict",desc:"Hollandaise, brioche, prosciutto.",price:380,tag:"Bestseller"},
+  {id:19,name:"Espresso Tiramisu",desc:"Our house version is a revelation.",price:280,tag:"Must Try"},
+];
+
+const EVENTS_DATA=[
+  {id:1,title:"Jazz & Brew Night",date:"Sat, 31 May 2026",time:"7:00 PM",desc:"Live jazz quartet with a curated flight of single-origin pour overs. Reservations strongly recommended.",tag:"Live Music"},
+  {id:2,title:"Latte Art Masterclass",date:"Sun, 1 Jun 2026",time:"11:00 AM",desc:"Learn to craft tulips and rosettas from our head barista Rohan Mehta. Limited to 12 participants.",tag:"Workshop"},
+  {id:3,title:"Dawn Pour-Over Session",date:"Sat, 7 Jun 2026",time:"6:30 AM",desc:"A meditative sunrise experience with single-origin Kenyan and Ethiopian beans.",tag:"Experience"},
+  {id:4,title:"Coffee Cupping Evening",date:"Fri, 13 Jun 2026",time:"6:00 PM",desc:"Guided tasting of 6 micro-lot coffees. Discuss terroir, roast profiles, and flavour notes.",tag:"Tasting"},
+  {id:5,title:"Acoustic Unplugged",date:"Sat, 14 Jun 2026",time:"8:00 PM",desc:"Two singer-songwriters perform intimate sets in the downstairs lounge.",tag:"Live Music"},
+  {id:6,title:"Coffee & Cocktails",date:"Fri, 20 Jun 2026",time:"7:00 PM",desc:"Baristas and bartenders collaborate on coffee-infused cocktail pairings.",tag:"Special"},
+];
+
+const TESTI=[
+  {name:"Arjun R.",loc:"Bengaluru",text:"The Burnt Caramel Latte is unlike anything I've had. The ambience is moody, warm, and deeply considered.",stars:5},
+  {name:"Priya N.",loc:"Mumbai",text:"I've visited coffee shops around the world — Vesper & Bean holds its own. The Nitro Cascade is exceptional.",stars:5},
+  {name:"Mihail S.",loc:"Bengaluru",text:"Perfect for a slow morning. Eggs Benedict with a Cortado is a pairing I now crave every weekend.",stars:5},
+];
+
+const GALLERY=[
+  {id:1,label:"The Pour",bg:"linear-gradient(145deg,#3c2010,#1a0c04)",wide:true},
+  {id:2,label:"Latte Art",bg:"linear-gradient(145deg,#4a2d14,#2a1508)",tall:true},
+  {id:3,label:"First Light",bg:"linear-gradient(145deg,#5a3818,#381e0a)"},
+  {id:4,label:"Cold Press",bg:"linear-gradient(145deg,#0e0e1a,#080810)"},
+  {id:5,label:"The Space",bg:"linear-gradient(145deg,#2a1808,#1a0e04)",wide:true},
+  {id:6,label:"Pastries",bg:"linear-gradient(145deg,#4a3018,#2a1a0a)"},
+  {id:7,label:"Roast",bg:"linear-gradient(145deg,#1a1008,#0c0804)"},
+];
+
+const TEAM=[
+  {name:"Kiran Desai",role:"Founder & Head Roaster",bio:"Former chemical engineer turned coffee obsessive. Sources all beans directly from farms.",init:"K"},
+  {name:"Rohan Mehta",role:"Head Barista",bio:"World Barista Championship semifinalist 2024. Leads all workshops and competitions.",init:"R"},
+  {name:"Anika Sharma",role:"Executive Chef",bio:"Trained at Le Cordon Bleu, Paris. Crafts seasonal menus around each coffee offering.",init:"A"},
+  {name:"Dev Nair",role:"Bar Manager",bio:"Award-winning mixologist who pioneered our coffee-cocktail fusion program.",init:"D"},
+];
+
+// ── NAVBAR ──────────────────────────────────────────────────────────────
+function Navbar({page,nav,cartCount,openCart}){
+  const links=[{id:'home',l:'Home'},{id:'menu',l:'Menu'},{id:'about',l:'About'},{id:'events',l:'Events'},{id:'gallery',l:'Gallery'},{id:'contact',l:'Contact'}];
+  return React.createElement('nav',{className:'nb'},
+    React.createElement('div',{className:'nb-logo',onClick:()=>nav('home')},'Vesper ',React.createElement('i',null,'& Bean')),
+    React.createElement('div',{className:'nb-links'},
+      links.map(lk=>React.createElement('button',{key:lk.id,className:'nb-l'+(page===lk.id?' on':''),onClick:()=>nav(lk.id)},lk.l))
+    ),
+    React.createElement('div',{className:'nb-r'},
+      React.createElement('button',{className:'nb-res',onClick:()=>nav('contact')},'Reserve'),
+      React.createElement('button',{className:'nb-cart',onClick:openCart},
+        'Cart',cartCount>0&&React.createElement('span',{className:'nb-cn'},cartCount)
+      )
+    )
+  );
+}
+
+// ── CART SIDEBAR ──────────────────────────────────────────────────────
+function CartSidebar({cart,setCart,close,nav,total}){
+  const upd=(id,d)=>setCart(prev=>prev.map(i=>i.id===id?{...i,qty:i.qty+d}:i).filter(i=>i.qty>0));
+  const rem=(id)=>setCart(prev=>prev.filter(i=>i.id!==id));
+  const delivery=49,tax=Math.round(total*.05),grand=total+delivery+tax;
+  return React.createElement(React.Fragment,null,
+    React.createElement('div',{className:'c-ov',onClick:close}),
+    React.createElement('div',{className:'c-sb'},
+      React.createElement('div',{className:'c-hd'},
+        React.createElement('div',{className:'c-ttl'},'Your Order'),
+        React.createElement('button',{className:'c-cls',onClick:close},'×')
+      ),
+      React.createElement('div',{className:'c-bdy'},
+        cart.length===0?
+          React.createElement('div',{className:'c-empty'},
+            React.createElement('div',{className:'c-ei'},'◎'),
+            React.createElement('div',null,'Your cart is empty'),
+            React.createElement('div',{style:{fontSize:'11.5px',color:'var(--dm)',lineHeight:1.6}},'Add items from our menu to start your order'),
+            React.createElement('button',{className:'btn-p',style:{marginTop:'16px',fontSize:'11px',padding:'10px 24px'},onClick:()=>{close();nav('menu');}},'Browse Menu')
+          ):
+          cart.map(item=>React.createElement('div',{key:item.id,className:'c-item'},
+            React.createElement('div',{className:'c-il'},
+              React.createElement('div',{className:'ci-nm'},item.name),
+              React.createElement('div',{className:'ci-pr'},'₹'+item.price+' each'),
+              React.createElement('div',{className:'ci-sub'},'₹'+(item.price*item.qty))
+            ),
+            React.createElement('div',{className:'c-ir'},
+              React.createElement('div',{className:'qr'},
+                React.createElement('button',{className:'qb',onClick:()=>upd(item.id,-1)},'−'),
+                React.createElement('span',{className:'qn'},item.qty),
+                React.createElement('button',{className:'qb',onClick:()=>upd(item.id,1)},'+')
+              ),
+              React.createElement('button',{className:'ci-del',onClick:()=>rem(item.id)},'Remove')
+            )
+          ))
+      ),
+      cart.length>0&&React.createElement('div',{className:'c-ft'},
+        React.createElement('div',{className:'c-tots'},
+          React.createElement('div',{className:'crow'},React.createElement('span',null,'Subtotal'),React.createElement('span',null,'₹'+total)),
+          React.createElement('div',{className:'crow'},React.createElement('span',null,'Delivery'),React.createElement('span',null,'₹'+delivery)),
+          React.createElement('div',{className:'crow'},React.createElement('span',null,'GST (5%)'),React.createElement('span',null,'₹'+tax)),
+          React.createElement('div',{className:'crow gd'},React.createElement('span',null,'Total'),React.createElement('span',null,'₹'+grand))
+        ),
+        React.createElement('button',{className:'btn-p',style:{width:'100%',padding:'13px'},onClick:()=>{close();nav('checkout');}},'Proceed to Checkout')
+      )
+    )
+  );
+}
+
+// ── FOOTER ──────────────────────────────────────────────────────────────
+function Footer({nav}){
+  return React.createElement('footer',{className:'footer'},
+    React.createElement('div',{className:'footer-g'},
+      React.createElement('div',null,
+        React.createElement('div',{className:'f-lg'},'Vesper & Bean'),
+        React.createElement('div',{className:'f-tg'},'Where dusk tastes like coffee. An artisan café committed to the craft of exceptional brewing.'),
+        React.createElement('div',{className:'f-soc'},['IG','FB','TW'].map(s=>React.createElement('button',{key:s,className:'f-sb'},s[0])))
+      ),
+      React.createElement('div',null,
+        React.createElement('div',{className:'f-ch'},'Navigate'),
+        ['home','menu','about','events','gallery','contact'].map(p=>
+          React.createElement('button',{key:p,className:'f-lk',onClick:()=>nav(p)},p.charAt(0).toUpperCase()+p.slice(1))
+        )
+      ),
+      React.createElement('div',null,
+        React.createElement('div',{className:'f-ch'},'Opening Hours'),
+        React.createElement('div',{style:{fontSize:'12px',color:'var(--mu)',lineHeight:2}},
+          React.createElement('div',null,'Mon – Fri'),
+          React.createElement('div',{style:{color:'var(--cr)',marginBottom:'8px'}},'7:00 AM – 10:00 PM'),
+          React.createElement('div',null,'Sat – Sun'),
+          React.createElement('div',{style:{color:'var(--cr)'}},'8:00 AM – 11:00 PM')
+        )
+      ),
+      React.createElement('div',null,
+        React.createElement('div',{className:'f-ch'},'Find Us'),
+        React.createElement('div',{style:{fontSize:'12px',color:'var(--mu)',lineHeight:1.85}},
+          '47 Roast Quarter',React.createElement('br',null),'Indiranagar',React.createElement('br',null),'Bengaluru 560038',
+          React.createElement('div',{style:{marginTop:'11px',color:'var(--cr)'}},'+ 91 98765 43210'),
+          React.createElement('div',{style:{color:'var(--cm)'}},'hello@vesperandbean.com')
+        )
+      )
+    ),
+    React.createElement('div',{className:'footer-bt'},
+      React.createElement('span',null,'© 2026 Vesper & Bean. All rights reserved.'),
+      React.createElement('span',null,'Crafted with precision in Bengaluru.')
+    )
+  );
+}
+
+// ── HOME PAGE ──────────────────────────────────────────────────────────
+function HomePage({nav,addToCart}){
+  const[added,setAdded]=useState(null);
+  const handleAdd=(item)=>{addToCart(item);setAdded(item.id);setTimeout(()=>setAdded(null),1300);};
+  return React.createElement('div',null,
+    // HERO
+    React.createElement('section',{className:'hero'},
+      React.createElement('div',{className:'hero-gl'}),
+      React.createElement('div',{className:'hero-ln'}),
+      React.createElement('div',{className:'hero-c'},
+        React.createElement('div',{className:'hero-pre'},'Est. 2019 — Bengaluru, India'),
+        React.createElement('h1',{className:'hero-h'},'Where dusk',React.createElement('em',null,'tastes like coffee.')),
+        React.createElement('p',{className:'hero-p'},'An artisan café nestled in Indiranagar. We roast in-house, source directly from farms, and serve every cup with intention.'),
+        React.createElement('div',{className:'hero-btns'},
+          React.createElement('button',{className:'btn-p',onClick:()=>nav('menu')},'Explore Menu'),
+          React.createElement('button',{className:'btn-o',onClick:()=>nav('about')},'Our Story')
+        )
+      ),
+      React.createElement('div',{className:'hero-sc'},
+        React.createElement('div',{className:'hero-sc-bar'}),
+        'Scroll to discover'
+      ),
+      React.createElement('div',{className:'hero-sts'},
+        React.createElement('div',null,React.createElement('div',{className:'h-sn'},'47+'),React.createElement('div',{className:'h-sl'},'Beans Sourced')),
+        React.createElement('div',null,React.createElement('div',{className:'h-sn'},'4.9'),React.createElement('div',{className:'h-sl'},'Avg Rating')),
+        React.createElement('div',null,React.createElement('div',{className:'h-sn'},'6yr'),React.createElement('div',{className:'h-sl'},'In Craft'))
+      )
+    ),
+    // FEATURED
+    React.createElement('section',{className:'feat',style:{paddingTop:'96px'}},
+      React.createElement('div',{className:'feat-hd'},
+        React.createElement('div',null,
+          React.createElement('div',{className:'sl'},'Our Favourites'),
+          React.createElement('h2',{className:'sh'},'Crafted to ',React.createElement('em',null,'remember.'))
+        ),
+        React.createElement('button',{className:'btn-o',onClick:()=>nav('menu')},'Full Menu →')
+      ),
+      React.createElement('div',{className:'feat-grid'},
+        FEATURED.map(item=>React.createElement('div',{key:item.id,className:'fc'},
+          React.createElement('div',{className:'fc-tag'},item.tag),
+          React.createElement('div',{className:'fc-ic'},'◆'),
+          React.createElement('div',{className:'fc-nm'},item.name),
+          React.createElement('div',{className:'fc-ds'},item.desc),
+          React.createElement('div',{className:'fc-pr'},React.createElement('span',null,'₹'),item.price),
+          React.createElement('button',{className:'fc-add'+(added===item.id?' added':''),onClick:()=>handleAdd(item)},
+            added===item.id?'✓ Added':'+ Add to Cart')
+        ))
+      )
+    ),
+    // STORY
+    React.createElement('div',{className:'story'},
+      React.createElement('div',{className:'story-v'},
+        React.createElement('div',{className:'story-v-bg'},'V'),
+        React.createElement('div',{className:'story-v-ring'},
+          React.createElement('span',null,'Rooted in craft.',React.createElement('br',null),'Poured with soul.')
+        )
+      ),
+      React.createElement('div',{className:'story-t'},
+        React.createElement('div',{className:'sl'},'The Story'),
+        React.createElement('h2',{className:'sh'},'More than a ',React.createElement('em',null,'café.')),
+        React.createElement('p',{className:'story-body'},'Vesper & Bean began in 2019 with a simple conviction: that great coffee deserves the same reverence as fine wine. We source micro-lot beans directly from farmers in Coorg, Chikmagalur, Ethiopia, and Yirgacheffe.'),
+        React.createElement('p',{className:'story-body',style:{marginTop:0}},'Every cup we serve is a meditation on craft. Our roasting is deliberate. Our brewing is meticulous. Our space is designed to slow you down.'),
+        React.createElement('div',{className:'story-sig'},'Kiran Desai'),
+        React.createElement('div',{className:'story-sig-s'},'Founder, Head Roaster'),
+        React.createElement('button',{className:'btn-o',style:{marginTop:'28px',alignSelf:'flex-start'},onClick:()=>nav('about')},'Read More →')
+      )
+    ),
+    // TESTIMONIALS
+    React.createElement('div',{className:'testi'},
+      React.createElement('div',{className:'sl'},'What Guests Say'),
+      React.createElement('h2',{className:'sh'},'Voices that ',React.createElement('em',null,'linger.')),
+      React.createElement('div',{className:'testi-grid'},
+        TESTI.map((t,i)=>React.createElement('div',{key:i,className:'tc'},
+          React.createElement('div',{className:'tc-stars'},'★'.repeat(t.stars)),
+          React.createElement('div',{className:'tc-q'},'"'+t.text+'"'),
+          React.createElement('div',{className:'tc-nm'},t.name),
+          React.createElement('div',{className:'tc-lc'},t.loc)
+        ))
+      )
+    ),
+    // CTA
+    React.createElement('div',{className:'cta'},
+      React.createElement('h2',{className:'cta-h'},'Ready to',React.createElement('em',null,' experience it?')),
+      React.createElement('button',{className:'cta-btn',onClick:()=>nav('contact')},'Reserve a Table')
+    )
+  );
+}
+
+// ── MENU PAGE ──────────────────────────────────────────────────────────
+function MenuPage({addToCart}){
+  const cats=Object.keys(MENU_DATA);
+  const[activeCat,setActiveCat]=useState('All');
+  const[added,setAdded]=useState(null);
+  const handleAdd=(item)=>{addToCart(item);setAdded(item.id);setTimeout(()=>setAdded(null),1300);};
+  const displayCats=activeCat==='All'?cats:[activeCat];
+  return React.createElement('div',{style:{paddingTop:'70px'}},
+    React.createElement('div',{className:'ph'},
+      React.createElement('div',{className:'ph-pre'},'Vesper & Bean — Menu'),
+      React.createElement('h1',{className:'ph-h'},'The',React.createElement('em',null,' menu.')),
+      React.createElement('p',{className:'ph-sub'},'Seasonal, thoughtful, and rooted in craft. Every item made fresh, served with intention.')
+    ),
+    React.createElement('div',{className:'cat-bar'},
+      ['All',...cats].map(c=>React.createElement('button',{key:c,className:'ct'+(activeCat===c?' on':''),onClick:()=>setActiveCat(c)},c))
+    ),
+    displayCats.map(cat=>React.createElement('div',{key:cat,className:'mcat'},
+      React.createElement('h2',{className:'mcat-h'},cat),
+      React.createElement('div',{className:'mg'},
+        MENU_DATA[cat].map(item=>React.createElement('div',{key:item.id,className:'mi'},
+          item.tag&&React.createElement('span',{className:'mi-tg'},item.tag),
+          React.createElement('div',{className:'mi-top'},
+            React.createElement('div',{className:'mi-nm'},item.name),
+            React.createElement('div',{className:'mi-pr'},'₹'+item.price)
+          ),
+          React.createElement('div',{className:'mi-ds'},item.desc),
+          React.createElement('button',{className:'mi-add'+(added===item.id?' added':''),onClick:()=>handleAdd(item)},
+            added===item.id?'✓ Added to Cart':'+ Add to Cart')
+        ))
+      )
+    ))
+  );
+}
+
+// ── ABOUT PAGE ──────────────────────────────────────────────────────────
+function AboutPage({nav}){
+  const vals=[
+    {ic:'◈',nm:'Direct Sourcing',ds:'We work directly with 14 farms across India, Ethiopia, and Colombia — paying fair prices and building real relationships.'},
+    {ic:'◉',nm:'In-House Roasting',ds:'Our roasting happens daily on a 10kg Giesen drum roaster. We roast to order, never to stock.'},
+    {ic:'◆',nm:'Craft Service',ds:'Every barista is trained for a minimum of 3 months before serving a single cup. Excellence is our baseline.'},
+  ];
+  return React.createElement('div',{style:{paddingTop:'70px'}},
+    React.createElement('div',{className:'ph'},
+      React.createElement('div',{className:'ph-pre'},'Our Story'),
+      React.createElement('h1',{className:'ph-h'},'A café built on',React.createElement('em',null,' obsession.')),
+      React.createElement('p',{className:'ph-sub'},'Vesper & Bean began as a conversation between a roaster and a chef about what coffee could truly be.')
+    ),
+    React.createElement('section',{style:{padding:'76px'}},
+      React.createElement('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'76px',alignItems:'start'}},
+        React.createElement('div',null,
+          React.createElement('div',{className:'sl'},'The Origin'),
+          React.createElement('h2',{className:'sh'},'2019. A roaster,',React.createElement('em',null,' a dream.')),
+          React.createElement('p',{style:{fontSize:'14.5px',color:'var(--mu)',lineHeight:'1.9',marginTop:'22px',fontWeight:300}},'Kiran Desai left a career in chemical engineering to pursue what he called "the most sophisticated beverage on earth." He found Anika Sharma at a pop-up food event in Koramangala, and together they began designing Vesper & Bean.'),
+          React.createElement('p',{style:{fontSize:'14.5px',color:'var(--mu)',lineHeight:'1.9',marginTop:'14px',fontWeight:300}},'The name Vesper — from the Latin for evening — speaks to the golden hour when the day is done and the night has not yet begun. The hour of the perfect cup.')
+        ),
+        React.createElement('div',{style:{background:'var(--sf)',padding:'44px',border:'1px solid var(--bd)'}},
+          React.createElement('div',{className:'stat-grid'},
+            [['2019','Founded'],['14','Farm Partners'],['47+','Bean Varieties'],['4.9★','Avg Review']].map(([n,l])=>
+              React.createElement('div',{key:l,className:'stat-b'},
+                React.createElement('div',{className:'stat-n'},n),
+                React.createElement('div',{className:'stat-l'},l)
+              )
+            )
+          )
+        )
+      )
+    ),
+    React.createElement('section',{style:{padding:'0 76px 76px'}},
+      React.createElement('div',{className:'sl'},'Our Values'),
+      React.createElement('h2',{className:'sh'},'What we',React.createElement('em',null,' stand for.')),
+      React.createElement('div',{className:'about-vals'},
+        vals.map((v,i)=>React.createElement('div',{key:i,className:'av'},
+          React.createElement('div',{className:'av-ic'},v.ic),
+          React.createElement('div',{className:'av-nm'},v.nm),
+          React.createElement('div',{className:'av-ds'},v.ds)
+        ))
+      )
+    ),
+    React.createElement('section',{style:{padding:'0 76px 76px'}},
+      React.createElement('div',{className:'sl'},'The People'),
+      React.createElement('h2',{className:'sh'},'Meet the',React.createElement('em',null,' team.')),
+      React.createElement('div',{className:'team-g',style:{marginTop:'28px'}},
+        TEAM.map((t,i)=>React.createElement('div',{key:i,className:'tm'},
+          React.createElement('div',{className:'tm-av'},t.init),
+          React.createElement('div',{className:'tm-nm'},t.name),
+          React.createElement('div',{className:'tm-rl'},t.role),
+          React.createElement('div',{className:'tm-bio'},t.bio)
+        ))
+      )
+    ),
+    React.createElement('div',{className:'cta'},
+      React.createElement('h2',{className:'cta-h'},'Come visit',React.createElement('em',null,' us.')),
+      React.createElement('button',{className:'cta-btn',onClick:()=>nav('contact')},'Get Directions')
+    )
+  );
+}
+
+// ── EVENTS PAGE ──────────────────────────────────────────────────────────
+function EventsPage(){
+  return React.createElement('div',{style:{paddingTop:'70px'}},
+    React.createElement('div',{className:'ph'},
+      React.createElement('div',{className:'ph-pre'},"What's On"),
+      React.createElement('h1',{className:'ph-h'},'Events &',React.createElement('em',null,' experiences.')),
+      React.createElement('p',{className:'ph-sub'},'From intimate jazz evenings to early morning pour-over sessions — we curate experiences as carefully as our coffees.')
+    ),
+    React.createElement('section',{style:{padding:'56px 76px 96px'}},
+      React.createElement('div',{className:'ev-grid'},
+        EVENTS_DATA.map(e=>React.createElement('div',{key:e.id,className:'ev-c'},
+          React.createElement('div',{className:'ev-tg'},e.tag),
+          React.createElement('div',{className:'ev-nm'},e.title),
+          React.createElement('div',{className:'ev-dt'},'📅 '+e.date+' · 🕐 '+e.time),
+          React.createElement('div',{className:'ev-ds'},e.desc),
+          React.createElement('button',{className:'ev-btn'},'Reserve Spot →')
+        ))
+      )
+    )
+  );
+}
+
+// ── GALLERY PAGE ──────────────────────────────────────────────────────────
+function GalleryPage(){
+  return React.createElement('div',{style:{paddingTop:'70px'}},
+    React.createElement('div',{className:'ph'},
+      React.createElement('div',{className:'ph-pre'},'Visual Story'),
+      React.createElement('h1',{className:'ph-h'},'The',React.createElement('em',null,' gallery.')),
+      React.createElement('p',{className:'ph-sub'},'A glimpse into our world — the space, the craft, the quiet moments.')
+    ),
+    React.createElement('div',{className:'gal-g'},
+      GALLERY.map(g=>React.createElement('div',{key:g.id,className:'gal-i'+(g.wide?' gal-w':'')+(g.tall?' gal-t':'')},
+        React.createElement('div',{className:'gal-v',style:{background:g.bg}},
+          React.createElement('span',{className:'gal-lb'},g.label)
+        )
+      ))
+    ),
+    React.createElement('div',{style:{padding:'56px 76px',textAlign:'center',background:'var(--sf)'}},
+      React.createElement('div',{className:'sl'},'Follow Our Story'),
+      React.createElement('p',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'28px',color:'var(--cm)',fontStyle:'italic',marginTop:'8px'}},'@vesperandbean')
+    )
+  );
+}
+
+// ── CONTACT PAGE ──────────────────────────────────────────────────────────
+function ContactPage(){
+  const[form,setForm]=useState({name:'',email:'',phone:'',date:'',time:'12:00 PM',guests:'2',notes:''});
+  const[sent,setSent]=useState(false);
+  const sub=(e)=>{e.preventDefault();setSent(true);setTimeout(()=>setSent(false),4000);setForm({name:'',email:'',phone:'',date:'',time:'12:00 PM',guests:'2',notes:''});};
+  const upd=(k,v)=>setForm(f=>({...f,[k]:v}));
+  return React.createElement('div',{style:{paddingTop:'70px'}},
+    React.createElement('div',{className:'ph'},
+      React.createElement('div',{className:'ph-pre'},'Find Us'),
+      React.createElement('h1',{className:'ph-h'},'Visit &',React.createElement('em',null,' reserve.'))
+    ),
+    React.createElement('div',{className:'cntct'},
+      React.createElement('div',{className:'cntct-l'},
+        React.createElement('div',{className:'sl',style:{marginBottom:'24px'}},'Information'),
+        [['Address','47 Roast Quarter, Indiranagar\nBengaluru 560038'],['Phone','+91 98765 43210'],['Email','hello@vesperandbean.com'],['Hours','Mon–Fri: 7:00 AM – 10:00 PM\nSat–Sun: 8:00 AM – 11:00 PM'],['Instagram','@vesperandbean']].map(([lb,vl])=>
+          React.createElement('div',{key:lb,className:'ci-blk'},
+            React.createElement('div',{className:'ci-lb'},lb),
+            React.createElement('div',{className:'ci-vl',style:{color:lb==='Email'||lb==='Instagram'?'var(--cm)':undefined,whiteSpace:'pre-line'}},vl)
+          )
+        ),
+        React.createElement('div',{className:'map-b'},'[ Map — Indiranagar, Bengaluru ]')
+      ),
+      React.createElement('div',{className:'cntct-r'},
+        React.createElement('div',{className:'sl'},'Table Reservation'),
+        React.createElement('h2',{className:'sh',style:{marginBottom:'28px'}},'Book your',React.createElement('em',null,' table.')),
+        sent?
+          React.createElement('div',{style:{background:'rgba(192,120,40,.1)',border:'1px solid var(--cm)',padding:'32px',textAlign:'center'}},
+            React.createElement('div',{style:{fontSize:'32px',marginBottom:'11px'}},'✓'),
+            React.createElement('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'22px',color:'var(--cr)'}},'Reservation Confirmed'),
+            React.createElement('div',{style:{fontSize:'13px',color:'var(--mu)',marginTop:'7px'}},"We'll send a confirmation to your email shortly.")
+          ):
+          React.createElement('form',{onSubmit:sub},
+            React.createElement('div',{className:'r2',style:{marginBottom:'14px'}},
+              React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'First Name'),React.createElement('input',{className:'fi',value:form.name,onChange:e=>upd('name',e.target.value),placeholder:'Your name',required:true})),
+              React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Email'),React.createElement('input',{className:'fi',type:'email',value:form.email,onChange:e=>upd('email',e.target.value),placeholder:'your@email.com',required:true}))
+            ),
+            React.createElement('div',{className:'r2',style:{marginBottom:'14px'}},
+              React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Phone'),React.createElement('input',{className:'fi',value:form.phone,onChange:e=>upd('phone',e.target.value),placeholder:'+91 98765 43210'})),
+              React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Guests'),React.createElement('select',{className:'fi-sel',value:form.guests,onChange:e=>upd('guests',e.target.value)},[1,2,3,4,5,6,7,8].map(n=>React.createElement('option',{key:n},n))))
+            ),
+            React.createElement('div',{className:'r2',style:{marginBottom:'14px'}},
+              React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Date'),React.createElement('input',{className:'fi',type:'date',value:form.date,onChange:e=>upd('date',e.target.value),required:true})),
+              React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Time'),React.createElement('select',{className:'fi-sel',value:form.time,onChange:e=>upd('time',e.target.value)},['7:00 AM','8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM','9:00 PM'].map(t=>React.createElement('option',{key:t},t))))
+            ),
+            React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Special Requests'),React.createElement('textarea',{className:'fi',value:form.notes,onChange:e=>upd('notes',e.target.value),placeholder:'Dietary requirements, special occasions...'})),
+            React.createElement('button',{type:'submit',className:'btn-p',style:{width:'100%',padding:'14px',marginTop:'6px'}},'Confirm Reservation')
+          )
+      )
+    )
+  );
+}
+
+// ── CHECKOUT PAGE ──────────────────────────────────────────────────────────
+function CheckoutPage({cart,total,nav,setOrder}){
+  const[delivery,setDelivery]=useState('delivery');
+  const[promo,setPromo]=useState('');
+  const[promoOk,setPromoOk]=useState(false);
+  const[form,setForm]=useState({name:'',email:'',phone:'',address:'',city:'Bengaluru',pincode:'',notes:''});
+  const upd=(k,v)=>setForm(f=>({...f,[k]:v}));
+  const dfee=delivery==='delivery'?49:0;
+  const disc=promoOk?Math.round(total*.1):0;
+  const tax=Math.round((total-disc)*.05);
+  const grand=total-disc+dfee+tax;
+  const tryPromo=()=>{if(promo.trim().toUpperCase()==='VESPER10')setPromoOk(true);else alert('Invalid promo code. Try VESPER10');};
+  const proceed=(e)=>{e.preventDefault();setOrder({...form,delivery,dfee,disc,tax,grand});nav('payment');};
+  if(cart.length===0)return React.createElement('div',{style:{paddingTop:'70px',minHeight:'80vh',display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:'20px'}},
+    React.createElement('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'44px',color:'var(--mu)',fontWeight:300}},'Your cart is empty'),
+    React.createElement('button',{className:'btn-p',onClick:()=>nav('menu')},'Browse Menu')
+  );
+  return React.createElement('form',{onSubmit:proceed,className:'co'},
+    React.createElement('div',{className:'co-f'},
+      React.createElement('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'34px',fontWeight:300,color:'var(--cr)',marginBottom:'36px'}},'Checkout'),
+      React.createElement('div',{className:'co-blk'},
+        React.createElement('div',{className:'co-sh'},'Delivery Method'),
+        React.createElement('div',{className:'rrow'},
+          React.createElement('div',{className:'rc'+(delivery==='delivery'?' on':''),onClick:()=>setDelivery('delivery')},
+            React.createElement('div',{className:'rd'}),React.createElement('div',null,React.createElement('div',{className:'rl'},'Home Delivery'),React.createElement('div',{className:'rs'},'₹49 · 30–45 min'))
+          ),
+          React.createElement('div',{className:'rc'+(delivery==='pickup'?' on':''),onClick:()=>setDelivery('pickup')},
+            React.createElement('div',{className:'rd'}),React.createElement('div',null,React.createElement('div',{className:'rl'},'Pick Up'),React.createElement('div',{className:'rs'},'Free · Ready in 15 min'))
+          )
+        )
+      ),
+      React.createElement('div',{className:'co-blk'},
+        React.createElement('div',{className:'co-sh'},'Contact Details'),
+        React.createElement('div',{className:'r2',style:{marginBottom:'13px'}},
+          React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Full Name'),React.createElement('input',{className:'fi',required:true,value:form.name,onChange:e=>upd('name',e.target.value),placeholder:'Your name'})),
+          React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Email'),React.createElement('input',{className:'fi',type:'email',required:true,value:form.email,onChange:e=>upd('email',e.target.value),placeholder:'email@example.com'}))
+        ),
+        React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Phone Number'),React.createElement('input',{className:'fi',required:true,value:form.phone,onChange:e=>upd('phone',e.target.value),placeholder:'+91 98765 43210'}))
+      ),
+      delivery==='delivery'&&React.createElement('div',{className:'co-blk'},
+        React.createElement('div',{className:'co-sh'},'Delivery Address'),
+        React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Street Address'),React.createElement('input',{className:'fi',required:true,value:form.address,onChange:e=>upd('address',e.target.value),placeholder:'House/Flat, Street, Area'})),
+        React.createElement('div',{className:'r2',style:{marginBottom:'0'}},
+          React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'City'),React.createElement('input',{className:'fi',value:form.city,onChange:e=>upd('city',e.target.value)})),
+          React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'PIN Code'),React.createElement('input',{className:'fi',required:true,value:form.pincode,onChange:e=>upd('pincode',e.target.value),placeholder:'560001'}))
+        )
+      ),
+      React.createElement('div',{className:'co-blk'},
+        React.createElement('div',{className:'co-sh'},'Special Instructions'),
+        React.createElement('textarea',{className:'fi',value:form.notes,onChange:e=>upd('notes',e.target.value),placeholder:'Allergies, preferences, delivery instructions...',style:{minHeight:'80px'}})
+      ),
+      React.createElement('div',{className:'co-blk'},
+        React.createElement('div',{className:'co-sh'},'Promo Code'),
+        React.createElement('div',{className:'promo-r'},
+          React.createElement('input',{className:'fi',style:{flex:1},value:promo,onChange:e=>setPromo(e.target.value),placeholder:'Try VESPER10',disabled:promoOk}),
+          React.createElement('button',{type:'button',className:'promo-b',onClick:tryPromo,disabled:promoOk},promoOk?'Applied ✓':'Apply')
+        ),
+        promoOk&&React.createElement('div',{style:{fontSize:'11.5px',color:'var(--cm)',marginTop:'7px'}},'10% discount applied!')
+      ),
+      React.createElement('button',{type:'submit',className:'btn-p',style:{width:'100%',padding:'15px',fontSize:'11px'}},'Continue to Payment →')
+    ),
+    React.createElement('div',{className:'co-s'},
+      React.createElement('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'20px',color:'var(--cr)',marginBottom:'20px'}},'Order Summary'),
+      cart.map(item=>React.createElement('div',{key:item.id,className:'s-item'},
+        React.createElement('div',null,React.createElement('div',{className:'si-nm'},item.name),React.createElement('div',{className:'si-qt'},'Qty: '+item.qty)),
+        React.createElement('div',{className:'si-pr'},'₹'+(item.price*item.qty))
+      )),
+      React.createElement('div',{className:'s-totals'},
+        React.createElement('div',{className:'s-row'},React.createElement('span',null,'Subtotal'),React.createElement('span',null,'₹'+total)),
+        promoOk&&React.createElement('div',{className:'s-row',style:{color:'var(--cm)'}},React.createElement('span',null,'Discount (VESPER10)'),React.createElement('span',null,'−₹'+disc)),
+        React.createElement('div',{className:'s-row'},React.createElement('span',null,'Delivery'),React.createElement('span',null,dfee===0?'Free':'₹'+dfee)),
+        React.createElement('div',{className:'s-row'},React.createElement('span',null,'GST (5%)'),React.createElement('span',null,'₹'+tax)),
+        React.createElement('div',{className:'s-row gd'},React.createElement('span',null,'Grand Total'),React.createElement('span',null,'₹'+grand))
+      )
+    )
+  );
+}
+
+// ── PAYMENT PAGE ──────────────────────────────────────────────────────────
+function PaymentPage({cart,total,order,nav,clearCart,setRef}){
+  const[method,setMethod]=useState('card');
+  const[card,setCard]=useState({number:'',name:'',expiry:'',cvv:''});
+  const[paying,setPaying]=useState(false);
+  const grand=order.grand||total;
+  const fmtCard=v=>{const s=v.replace(/\D/g,'').substring(0,16);return s.replace(/(.{4})/g,'$1 ').trim();};
+  const fmtExp=v=>{const s=v.replace(/\D/g,'').substring(0,4);return s.length>2?s.substring(0,2)+'/'+s.substring(2):s;};
+  const dNum=card.number||'•••• •••• •••• ••••';
+  const dName=card.name||'CARD HOLDER';
+  const dExp=card.expiry||'MM/YY';
+  const pay=(e)=>{
+    e.preventDefault();setPaying(true);
+    setTimeout(()=>{
+      const r='VB-'+Math.random().toString(36).substring(2,8).toUpperCase();
+      setRef(r);clearCart();nav('confirmation');
+    },2200);
+  };
+  return React.createElement('div',{className:'pay',style:{paddingTop:'110px'}},
+    React.createElement('div',{style:{marginBottom:'28px'}},
+      React.createElement('div',{className:'sl'},'Secure Payment'),
+      React.createElement('h2',{className:'sh'},'Complete your',React.createElement('em',null,' order.'))
+    ),
+    React.createElement('div',{style:{background:'var(--sf)',border:'1px solid var(--bd)',padding:'18px 22px',display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'28px'}},
+      React.createElement('div',{style:{fontSize:'12.5px',color:'var(--mu)'}},cart.length+' item'+(cart.length!==1?'s':'')+' · '+(order.delivery==='pickup'?'Pickup':'Delivery to '+(order.city||'Bengaluru'))),
+      React.createElement('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'24px',color:'var(--gd)'}},'₹'+grand)
+    ),
+    React.createElement('div',{className:'pay-card'},
+      React.createElement('div',{className:'pay-brand'},'Vesper & Bean'),
+      React.createElement('div',{className:'pay-num'},dNum),
+      React.createElement('div',{className:'pay-bot'},
+        React.createElement('div',null,React.createElement('div',{className:'pay-fl'},'Card Holder'),React.createElement('div',{className:'pay-fv'},dName.toUpperCase())),
+        React.createElement('div',null,React.createElement('div',{className:'pay-fl'},'Expires'),React.createElement('div',{className:'pay-fv'},dExp)),
+        React.createElement('div',null,React.createElement('div',{className:'pay-fl'},'Amount'),React.createElement('div',{className:'pay-fv',style:{color:'var(--gd)'}},'₹'+grand))
+      )
+    ),
+    React.createElement('div',{className:'pay-tabs'},
+      [['card','💳 Card'],['upi','📱 UPI'],['wallet','👝 Wallet']].map(([id,lbl])=>
+        React.createElement('button',{key:id,className:'pay-t'+(method===id?' on':''),onClick:()=>setMethod(id)},lbl)
+      )
+    ),
+    method==='card'&&React.createElement('form',{onSubmit:pay},
+      React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Card Number'),React.createElement('input',{className:'fi',value:card.number,onChange:e=>setCard({...card,number:fmtCard(e.target.value)}),placeholder:'1234 5678 9012 3456',maxLength:19,required:true})),
+      React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Cardholder Name'),React.createElement('input',{className:'fi',value:card.name,onChange:e=>setCard({...card,name:e.target.value}),placeholder:'As on card',required:true})),
+      React.createElement('div',{className:'r2',style:{marginBottom:'14px'}},
+        React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Expiry'),React.createElement('input',{className:'fi',value:card.expiry,onChange:e=>setCard({...card,expiry:fmtExp(e.target.value)}),placeholder:'MM/YY',maxLength:5,required:true})),
+        React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'CVV'),React.createElement('input',{className:'fi',type:'password',value:card.cvv,onChange:e=>setCard({...card,cvv:e.target.value.replace(/\D/g,'').substring(0,3)}),placeholder:'•••',maxLength:3,required:true}))
+      ),
+      React.createElement('div',{className:'sec-badge'},'🔒 Payments are encrypted and processed securely. We do not store card details.'),
+      React.createElement('button',{type:'submit',className:'btn-p',style:{width:'100%',padding:'15px',fontSize:'12px'},disabled:paying},paying?'Processing...':'Pay ₹'+grand+' →')
+    ),
+    method==='upi'&&React.createElement('form',{onSubmit:pay},
+      React.createElement('div',{className:'upi-b'},
+        React.createElement('div',{className:'upi-pl'},'Scan QR or pay via UPI ID'),
+        React.createElement('div',{className:'upi-qr'},'QR Code'),
+        React.createElement('div',{className:'upi-id'},'vesperandbean@okaxis')
+      ),
+      React.createElement('div',{className:'fg'},React.createElement('label',{className:'fl'},'Your UPI ID'),React.createElement('input',{className:'fi',placeholder:'yourname@bank',required:true})),
+      React.createElement('button',{type:'submit',className:'btn-p',style:{width:'100%',padding:'15px',marginTop:'6px'},disabled:paying},paying?'Verifying...':'Pay ₹'+grand+' via UPI →')
+    ),
+    method==='wallet'&&React.createElement('form',{onSubmit:pay},
+      React.createElement('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1px',background:'var(--bd)',marginBottom:'22px'}},
+        ['Paytm','PhonePe','Amazon Pay','MobiKwik'].map(w=>
+          React.createElement('div',{key:w,style:{background:'var(--s2)',padding:'20px',textAlign:'center',cursor:'pointer',border:'1px solid transparent',transition:'border-color .18s'},
+            onMouseEnter:e=>e.currentTarget.style.borderColor='var(--cm)',
+            onMouseLeave:e=>e.currentTarget.style.borderColor='transparent'},
+            React.createElement('div',{style:{fontSize:'13px',color:'var(--cr)',fontWeight:500}},w)
+          )
+        )
+      ),
+      React.createElement('button',{type:'submit',className:'btn-p',style:{width:'100%',padding:'15px'},disabled:paying},paying?'Processing...':'Pay ₹'+grand+' via Wallet →')
+    ),
+    React.createElement('button',{className:'btn-o',style:{width:'100%',padding:'12px',marginTop:'11px'},onClick:()=>nav('checkout')},'← Back to Checkout')
+  );
+}
+
+// ── CONFIRMATION PAGE ──────────────────────────────────────────────────────────
+function ConfirmationPage({oRef,nav}){
+  const ref=oRef||'VB-K8X2MA';
+  return React.createElement('div',{className:'conf'},
+    React.createElement('div',{className:'conf-c'},
+      React.createElement('div',{className:'conf-ic'},'✓'),
+      React.createElement('h1',{className:'conf-h'},'Order Placed!'),
+      React.createElement('p',{className:'conf-p'},'Thank you for your order. Your coffee is being prepared with care and will be with you shortly.'),
+      React.createElement('div',{className:'conf-ref'},
+        React.createElement('div',{className:'conf-rl'},'Order Reference'),
+        React.createElement('div',{className:'conf-rn'},ref)
+      ),
+      React.createElement('div',{className:'conf-dets'},
+        React.createElement('div',{className:'conf-d'},React.createElement('div',{className:'conf-dl'},'Est. Time'),React.createElement('div',{className:'conf-dv'},'30–45 min')),
+        React.createElement('div',{className:'conf-d'},React.createElement('div',{className:'conf-dl'},'Status'),React.createElement('div',{className:'conf-dv',style:{color:'var(--cm)'}},'Confirmed')),
+        React.createElement('div',{className:'conf-d'},React.createElement('div',{className:'conf-dl'},'Payment'),React.createElement('div',{className:'conf-dv'},'Successful')),
+        React.createElement('div',{className:'conf-d'},React.createElement('div',{className:'conf-dl'},'Support'),React.createElement('div',{className:'conf-dv'},'+91 98765 43210'))
+      ),
+      React.createElement('div',{style:{display:'flex',gap:'10px',flexDirection:'column'}},
+        React.createElement('button',{className:'btn-p',style:{padding:'14px'},onClick:()=>nav('home')},'Back to Home'),
+        React.createElement('button',{className:'btn-o',style:{padding:'12px'},onClick:()=>nav('menu')},'Order Again')
+      )
+    )
+  );
+}
+
+// ── APP ──────────────────────────────────────────────────────────────────────
+function App(){
+  const[page,setPage]=useState('home');
+  const[cart,setCart]=useState([]);
+  const[cartOpen,setCartOpen]=useState(false);
+  const[order,setOrder]=useState({});
+  const[orderRef,setOrderRef]=useState('');
+  const[toast,setToast]=useState('');
+
+  useEffect(()=>{window.scrollTo(0,0);},[page]);
+
+  const nav=(p)=>{setPage(p);setCartOpen(false);};
+
+  const addToCart=(item)=>{
+    setCart(prev=>{
+      const ex=prev.find(i=>i.id===item.id);
+      if(ex)return prev.map(i=>i.id===item.id?{...i,qty:i.qty+1}:i);
+      return[...prev,{...item,qty:1}];
+    });
+    setToast(item.name+' added to cart');
+    setTimeout(()=>setToast(''),2000);
+    setCartOpen(true);
+  };
+
+  const cartTotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const cartCount=cart.reduce((s,i)=>s+i.qty,0);
+  const clearCart=()=>setCart([]);
+  const NO_FOOTER=['checkout','payment','confirmation'];
+
+  return React.createElement('div',{style:{background:'#0b0704',minHeight:'100vh',color:'#efe4d0'}},
+    React.createElement(Navbar,{page,nav,cartCount,openCart:()=>setCartOpen(true)}),
+    cartOpen&&React.createElement(CartSidebar,{cart,setCart,close:()=>setCartOpen(false),nav,total:cartTotal}),
+    toast&&React.createElement('div',{className:'toast'},toast),
+    React.createElement('main',null,
+      page==='home'&&React.createElement(HomePage,{nav,addToCart}),
+      page==='menu'&&React.createElement(MenuPage,{addToCart}),
+      page==='about'&&React.createElement(AboutPage,{nav}),
+      page==='events'&&React.createElement(EventsPage),
+      page==='gallery'&&React.createElement(GalleryPage),
+      page==='contact'&&React.createElement(ContactPage),
+      page==='checkout'&&React.createElement(CheckoutPage,{cart,total:cartTotal,nav,setOrder}),
+      page==='payment'&&React.createElement(PaymentPage,{cart,total:cartTotal,order,nav,clearCart,setRef:setOrderRef}),
+      page==='confirmation'&&React.createElement(ConfirmationPage,{oRef:orderRef,nav})
+    ),
+    !NO_FOOTER.includes(page)&&React.createElement(Footer,{nav})
+  );
+}
+
+ReactDOM.render(React.createElement(App),document.getElementById('root'));
+</script>
+</body>
+</html>
